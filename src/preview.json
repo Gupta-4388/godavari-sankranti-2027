@@ -891,7 +891,7 @@
       "status": "LISTED",
       "partner_perk": "Verify on call",
       "service_tier": "Budget Two-Wheeler",
-      "image_url": ""
+      "image_url": "/images/cabs/vs-bike-rentals.webp"
     },
     {
       "id": "A01",
@@ -906,7 +906,7 @@
       "partner_perk": "Verify on call",
       "service_tier": "Outstation/Luxury",
       "details_url": "https://www.rkluxurytravels.com/",
-      "image_url": ""
+      "image_url": "/images/cabs/rk-luxury.webp"
     },
     {
       "id": "A06",
@@ -924,7 +924,7 @@
       "guide_reviews": "62",
       "checked_on": "2026-12-24",
       "details_url": "https://inmap24.com/taxi-service/andhra-pradesh/711277",
-      "image_url": ""
+      "image_url": "/images/cabs/mg-prakash.webp"
     },
     {
       "id": "A02",
@@ -938,7 +938,7 @@
       "status": "LISTED",
       "partner_perk": "Verify on call",
       "service_tier": "Standard Local Cab",
-      "image_url": ""
+      "image_url": "/images/cabs/ganesh-cabs.webp"
     },
     {
       "id": "A07",
@@ -952,7 +952,7 @@
       "status": "LISTED",
       "partner_perk": "Verify on call",
       "service_tier": "Standard Local Cab",
-      "image_url": ""
+      "image_url": "/images/cabs/vinayaka-travels.webp"
     },
     {
       "id": "A08",
@@ -966,7 +966,7 @@
       "status": "LISTED",
       "partner_perk": "Verify on call",
       "service_tier": "Standard Local Cab",
-      "image_url": ""
+      "image_url": "/images/cabs/deva-cabs.webp"
     },
     {
       "id": "A03",
@@ -980,7 +980,7 @@
       "status": "LISTED",
       "partner_perk": "Verify on call",
       "service_tier": "Standard Local Cab",
-      "image_url": ""
+      "image_url": "/images/cabs/vihari-travels.webp"
     },
     {
       "id": "A04",
@@ -995,7 +995,7 @@
       "partner_perk": "Verify on call",
       "service_tier": "Standard Local Cab",
       "details_url": "https://rajahmundrycabs.in/",
-      "image_url": ""
+      "image_url": "/images/cabs/godavari-car-travels.webp"
     }
   ],
   "Food_Highlights": [

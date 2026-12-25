@@ -21,10 +21,6 @@ test("Every listing has local, distinct media including alternate views", async 
   for (const [i, group] of rows.entries()) {
     assert.equal(group.length, sample[keys[i]].length);
     for (const row of group) {
-      if (i === 2 && !row.image) {
-        assert.equal(row.generatedPhoto, false);
-        continue;
-      }
       if (row.sweet) {
         assert.ok(row.image);
         continue;
@@ -50,7 +46,10 @@ test("Business photo defaults respect Sheet replacements and changed identities"
       const get = (changes) =>
         normalize({ ...sample, [tab]: [{ ...row, ...changes }] })[i][0];
       const local = get({ image_url: "" });
-      if (row.sub_category === "Sweets & Drinks") continue;
+      if (row.sub_category === "Sweets & Drinks") {
+        assert.equal(local.image, row.image_url);
+        continue;
+      }
       assert.equal(local.image, row.image_url);
       if (i === 3) assert.ok(local.photoSubject);
       const override = get({ image_url: "https://example.org/partner.jpg" });
@@ -226,7 +225,7 @@ test("Sheet ratings are available without promoting unverified discounts", () =>
   };
   const row = normalize({ ...sample, Stays: [r] })[1][0];
   assert.equal(row.rating, "4.9");
-  assert.equal(row.partner_perk, "");
+  assert.equal(row.partner_perk, "Verify on call");
 });
 
 test("Recommendation uses reviews and partner contact, budget puts unknowns last", () => {
@@ -243,4 +242,57 @@ test("Recommendation uses reviews and partner contact, budget puts unknowns last
   assert.deepEqual(sorted([b, c, a], 0), [a, b, c]);
   assert.deepEqual(sorted([c, a, b], 2), [b, a, c]);
   assert.deepEqual(sorted([a, c, b], 1), [b, a, c]);
+});
+
+test("Blank Sheet cells restore every local image by directory and ID", async () => {
+  const { statSync, readFileSync, readdirSync } = await import("node:fs");
+  const blank = structuredClone(sample);
+  for (const key of keys) {
+    for (const row of blank[key]) {
+      for (const field of ["image_url", "secondary_image_url", "room_image_url", "exterior_image_url"])
+        row[field] = " ";
+    }
+  }
+  const expected = new Map(normalize(sample).flat().map(r => [r.uid, r]));
+  const rows = normalize(blank).flat();
+  assert.equal(rows.length, expected.size);
+  const temples = new Set();
+  let count = 0;
+  for (const row of rows) {
+    assert.ok(row.image, row.uid);
+    if (row.i === 1) assert.ok(row.exterior_image_url, row.uid);
+    for (const key of ["image", "secondary_image_url", "room_image_url", "exterior_image_url"]) {
+      const path = row[key];
+      assert.equal(path || "", expected.get(row.uid)[key] || "", row.uid + " " + key);
+      if (!path || key === "room_image_url") continue;
+      assert.ok(path.startsWith("/") && statSync("public" + path).size > 0, path);
+      count++;
+      if (row.i === 0 && /temple|bhimeswara|kukkuteswara|iskcon/i.test(row.cat + " " + row.title)) {
+        assert.ok(!temples.has(path), path);
+        temples.add(path);
+      }
+    }
+  }
+  for (const file of readdirSync("src").filter(f => /\.(jsx?|json|css)$/.test(f))) {
+    const source = readFileSync("src/" + file, "utf8");
+    assert.doesNotMatch(source, /coming\s+soon/i);
+  }
+  console.log(rows.length, "listings,", count, "image slots,", temples.size, "unique temple views");
+});
+
+test("Indian WhatsApp numbers and offers also work on listed businesses", () => {
+  for (const [number, expected] of [
+    ["91234-56789", "919123456789"],
+    ["+91 91234-56789", "919123456789"],
+    ["19123456789", ""],
+    ["449123456789", ""],
+  ]) {
+    for (const i of [1, 2, 3]) {
+      const key = keys[i];
+      const entry = { ...sample[key][0], whatsapp_number: number, status: "LISTED", partner_perk: "10% Off with #GDV" };
+      const [row] = normalize({ ...sample, [key]: [entry] })[i];
+      assert.equal(row.wa, i === 3 ? "" : expected);
+      assert.equal(row.partner_perk, entry.partner_perk);
+    }
+  }
 });

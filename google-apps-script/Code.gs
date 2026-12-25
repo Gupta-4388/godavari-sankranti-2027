@@ -329,6 +329,12 @@ function doGet(e) {
     });
   }
 }
+function indianWhatsApp_(value) {
+  const digits = String(value || "").replace(/[+\s-]/g, "");
+  return /^(?:91)?[1-9]\d{9}$/.test(digits)
+    ? digits.length === 10 ? "91" + digits : digits
+    : "";
+}
 function number_(v) {
   const n = String(v || "").trim();
   return /^[1-9]\d{9,11}$/.test(n) && !/^(\d)\1+$/.test(n)
@@ -815,7 +821,7 @@ function doPost(e) {
             r.place_name_en) === p.partner_name,
       );
       if (!partner) throw Error();
-      const wa = number_(partner.whatsapp_number);
+      const wa = (stay || cab) ? indianWhatsApp_(partner.whatsapp_number) : number_(partner.whatsapp_number);
       if (((stay || cab) && !wa) || (p.destination && p.destination !== wa))
         throw Error();
       const sheet = ss.getSheetByName("Leads");
@@ -1694,6 +1700,7 @@ function seedGuide_(ss) {
         : !["friends"].includes(k),
     );
     if (["Stays", "Agencies"].includes(name)) columns.push("owner_email");
+    if (name === "Food_Highlights" && !columns.includes("partner_perk")) columns.push("partner_perk");
     const missing = columns.filter((k) => !header.includes(k));
     const width = header.length + missing.length;
     if (width > sheet.getMaxColumns())

@@ -2,7 +2,7 @@
 
 Resized to WebP without cropping. Confirm third-party usage rights before publication. Mahakaleswara by Radhika41, CC BY-SA 4.0.
 - [Ainavilli Sri Siddhi Vinayaka Temple](https://sanathanadharma.substack.com/p/ainavilli-vigneswara-swamy-temple) · /images/ainavilli-siddhi.webp
-- [Draksharamam Sri Bhimeswara & Manikyamba Temple](https://telugudeities.thecosmicfusion.com/public/temple/details/44) · /images/draksharamam-temple.webp
+- [Draksharamam Sri Bhimeswara & Manikyamba Temple](https://commons.wikimedia.org/wiki/File:Draksharama_temple_-_Main_entrance.jpg) · /images/draksharamam-temple.webp · Twooars, public domain
 - [Annavaram Sri Satyanarayana Swamy Temple](https://www.sakshi.com/photos/bhakti/famous-temples-east-godavari-pics-1682099) · /images/annavaram-temple.webp
 - [Sri Ujjaini Mahakaleswara Swamy Temple (Rajahmundry)](https://commons.wikimedia.org/wiki/File%3AShri_Mahakaleshwara_temple_in_Rajahmundry.jpg) · /images/mahakaleswara-rajahmundry.webp
 - [ISKCON Rajahmundry](https://www.beyondyatra.com/destinations/india/andhra-pradesh/rajahmundry/places-to-visit/iskcon-temple-rajahmundry) · /images/iskcon-rajahmundry.webp

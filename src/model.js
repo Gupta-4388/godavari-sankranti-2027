@@ -1,4 +1,4 @@
-import refreshed from "./specialties.json" with { type: "json" };
+import bundled from "./preview.json" with { type: "json" };
 import stayPhotos from "./stayPhotos.json" with { type: "json" };
 import businessPhotos from "./businessPhotos.json" with { type: "json" };
 
@@ -38,6 +38,12 @@ export const days = [
     "Make time for a family meal or a river outing. Confirm return transport before leaving town.",
   ],
 ];
+export function indianWhatsApp(value) {
+  const digits = String(value ?? "").replace(/[+\s-]/g, "");
+  return /^(?:91)?[1-9]\d{9}$/.test(digits)
+    ? digits.length === 10 ? "91" + digits : digits
+    : "";
+}
 export function phone(value) {
   const n = String(value ?? "").trim();
   return /^[1-9]\d{9,11}$/.test(n) && !/^([0-9])\1+$/.test(n)
@@ -55,6 +61,12 @@ export function cleanUrl(s, local = false) {
   } catch {}
   return "";
 }
+// Scope IDs to their directory. Sweets also have a separate Food entry.
+const originals = keys.map((key) =>
+  new Map(bundled[key].map((row) => [row.id, row])),
+);
+const bundledPaths = new Set(bundled.Places.concat(bundled.Agencies, bundled.Food_Highlights)
+  .flatMap((r) => [r.image_url, r.secondary_image_url]).filter(Boolean));
 export function normalize(raw) {
   return keys.map((key, i) => {
     if (!Array.isArray(raw?.[key])) throw Error("Invalid directory");
@@ -78,24 +90,24 @@ export function normalize(raw) {
           i === 0 &&
           /jagganna thota|prabhala teertham/i.test(title) &&
           /jan(?:uary)?\s*15|15\s*jan|pending confirmation/i.test(r.timings);
-        const replacement = i === 0 && refreshed[r.id];
-        const legacy =
-          replacement &&
-          replacement.location_hub === r.location_hub &&
-          (!r.image_url ||
-            /^\/(?:P\d+|C\d+|sweet)\.webp$|^\/images\/(ainavilli-vinayaka|draksharamam-bhimeswara|annavaram-satyanarayana|rose-milk-generated|concert-generated)\./.test(
-              r.image_url,
-            ))
-            ? replacement.image_url
-            : i === 2 &&
-                businessPhotos[r.id]?.generated &&
-                businessPhotos[r.id].path === r.image_url
-              ? ""
-              : cleanUrl(r.image_url, true);
+        const original = originals[i].get(r.id);
+        const sameHub = original?.location_hub === r.location_hub;
+        const place = i === 0 && sameHub ? original : null;
+        const sweet = i === 3 && sameHub && original.restaurant_name === title &&
+          original.sub_category === "Sweets & Drinks" ? original : null;
+        // Discard another listing's bundled photo if a Sheet row was copied.
+        const url = cleanUrl(r.image_url, true);
+        const supplied = i !== 1 && bundledPaths.has(url) && original?.image_url !== url
+          ? "" : url;
+        const stalePlace = place && (
+          r.id === "P13" ||
+          /^\/(?:[PCE]\d+|sweet)\.webp$|^\/images\/(ainavilli-vinayaka|draksharamam-bhimeswara|annavaram-satyanarayana|rose-milk-generated|concert-generated)\./.test(supplied)
+        );
+        const legacy = (stalePlace ? "" : supplied) ||
+          place?.image_url || sweet?.image_url || "";
         const local = i >= 2 && businessPhotos[r.id];
         const photo =
           local &&
-          !(i === 2 && local.generated) &&
           local.name === title &&
           local.hub === r.location_hub &&
           local.tab === key &&
@@ -120,17 +132,19 @@ export function normalize(raw) {
             (base && base + "-room.webp"));
         return {
           ...r,
+          ...(place && {
+            image_url: legacy,
+            secondary_image_url: cleanUrl(r.secondary_image_url, true) ||
+              place.secondary_image_url || "",
+          }),
+          ...(i >= 2 && { image_url: legacy || photo?.path || "" }),
           ...(i === 1 && {
             room_image_url: room,
             exterior_image_url: exterior === room ? "" : exterior,
           }),
           rating: r.rating || r.guide_rating || "",
           reviews_count: r.reviews_count || r.guide_reviews || "",
-          partner_perk:
-            r.status === "PARTNER" &&
-            !/verify|pending|^n\/a$|%|paid partner|sponsored/i.test(r.partner_perk || "")
-              ? r.partner_perk || ""
-              : "",
+          partner_perk: i > 0 ? r.partner_perk || "" : "",
           sweet: i === 3 && /sweet|drink/i.test(cat),
           title,
           i,
@@ -142,7 +156,7 @@ export function normalize(raw) {
           hub: r.location_hub,
           uid: key + ":" + r.id,
           partner: r.status === "PARTNER",
-          wa: i === 1 || i === 2 ? phone(r.whatsapp_number) : "",
+          wa: i === 1 || i === 2 ? indianWhatsApp(r.whatsapp_number) : "",
           image: room || legacy || exterior || photo?.path || "",
           photoSubject: photo?.subject || "",
           generatedPhoto: !!photo?.generated,
@@ -159,7 +173,7 @@ const numeric = (x) => Number(String(x ?? "").replaceAll(",", "")) || 0;
 export function trustScore(r) {
   return (
     numeric(r.rating) * Math.log10(Math.max(0, numeric(r.reviews_count)) + 10) +
-    (phone(r.whatsapp_number) && r.partner_perk ? 0.2 : 0)
+    (indianWhatsApp(r.whatsapp_number) && r.partner_perk ? 0.2 : 0)
   );
 }
 export function recommended(a, b) {

@@ -60,7 +60,7 @@ export function Visual({ r, onFailure, alt = r.title }) {
       </strong>
       <small>
         {[
-          "Photos coming soon",
+          "Explore this stop on the map",
           "Owner photos updating soon",
           "Ask the operator for vehicle photos",
           "Food photos updating soon",

@@ -88,6 +88,7 @@ const match = (r, v) =>
     r.title,
     r.hub,
     r.place_name_te,
+    r.restaurant_name_te,
     r.cat,
     r.famous_for,
     r.vehicles_and_services,
@@ -140,7 +141,7 @@ function Modal({ close, children, busy }) {
 function Brand() {
   return (
     <a className="brand" href="/" aria-label="Godavari Guide home">
-      <img width="48" height="48" src="/mark.svg" alt="" />
+      <img width="48" height="48" src="/images/godavari-logo.webp" alt="" />
       <span>
         Godavari <span>Guide</span>
       </span>
@@ -252,7 +253,18 @@ function Header({ hub, select, open, total, query, search, results, detail }) {
                   </button>
                 ))
               ) : (
-                <p className="p-3">No matches. Try a town or temple name.</p>
+                <div className="p-3">
+                  <p role="status">No matching places or stays found</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      search("");
+                      show("");
+                    }}
+                  >
+                    Clear search
+                  </button>
+                </div>
               )}
             </div>
           )}
@@ -285,11 +297,8 @@ function Banner({ open }) {
           Godavari Sankranti 2027
           <ChevronRight size={16} />
         </button>
-        <h1>
-          You pick the places. We sort the routes, stays, and local rides—so you
-          enjoy Sankranti without the planning stress.
-        </h1>
-        <p lang="te" className="guideTe">
+        <h1>Pick your Godavari spots. We sort the stays, rides, and routes.</h1>
+        <p lang="te" className="guideTe te">
           గోదావరికి రావడం గొప్ప కాదు బాబు… గోదావరిని చూసి, రుచి చూసి వెళ్లడమే అసలు కిక్కు!
         </p>
         <div className="days">
@@ -320,9 +329,10 @@ function Maps({ row }) {
 }
 function Perk({ r }) {
   return (
-    r.partner && (
+    (r.partner || r.partner_perk) && (
       <div className="pick">
-        <b>Top Pick</b> {r.partner_perk}
+        {r.partner && <b>Top Pick</b>}
+        {r.partner_perk && <span className="offer">🏷️ {r.partner_perk}</span>}
       </div>
     )
   );
@@ -332,9 +342,9 @@ function Info({ r }) {
     r.guide_price || (r.i === 1 ? r.indicative_price_inr : r.cost_for_two_inr);
   return (
     <>
-      {r.place_name_te && (
+      {(r.place_name_te || r.restaurant_name_te) && (
         <p className="te" lang="te">
-          {r.place_name_te}
+          {r.place_name_te || r.restaurant_name_te}
         </p>
       )}
       {r.i !== 0 && (
@@ -470,9 +480,7 @@ function Card({ r, saved, toggle, detail, book, online }) {
         {r.wa && online && (
           <button className="primary" onClick={() => book(r)}>
             <MessageCircle size={18} />
-            {r.i === 1
-              ? "Check Direct Rate on WhatsApp"
-              : "Check Fare on WhatsApp"}
+            Check Rates / WhatsApp
           </button>
         )}
       </div>
@@ -652,9 +660,7 @@ function Detail({
           {r.wa && online && (
             <button className="primary" onClick={() => book(r)}>
               <MessageCircle size={18} />
-              {r.i === 1
-                ? "Check Direct Rate on WhatsApp"
-                : "Check Fare on WhatsApp"}
+              Check Rates / WhatsApp
             </button>
           )}
         </>
@@ -780,7 +786,7 @@ function Trip({
     </div>
   );
 }
-function App() {
+function Guide() {
   const { rows, state, retry } = useDirectory();
   const [hub, setHub] = useStored("hub", all);
   const [saved, setSaved, failed] = useStored("trip", []);
@@ -793,6 +799,7 @@ function App() {
   const [query, search] = useState("");
   const [panel, show] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [creatorRequest, contactCreator] = useState(0);
   const [ticket, setTicket] = useState(null);
   const [notice, notify] = useState("");
   const list = useRef();
@@ -895,7 +902,8 @@ function App() {
           setFood(0);
           setSort(0);
           const hit = flat.find((r) => match(r, q));
-          if (q && hit && !data[tab].some((r) => match(r, q))) change(hit.i);
+          if (q.trim() && hit && !data[tab].some((r) => match(r, q)))
+            change(hit.i);
         }}
         results={results}
         detail={detail}
@@ -980,18 +988,6 @@ function App() {
             </div>
           )}
         </div>
-        {tab !== 1 && (
-          <p className="guideTe" lang="te">
-            {
-              [
-                "బ్రిడ్జ్ దగ్గర ఫోటో దిగితే సరిపోదు… ఈ స్పాట్స్ చూడకపోతే గోదావరి ట్రిప్ ఇన్‌కంప్లీట్!",
-                "",
-                "ఇక్కడ ఉబర్, ఓలా రావు కానీ… మన గోదావరి క్యాబ్స్ టైంకి వస్తాయి!",
-                "అత్రేయపురం పూతరేకు, కాకినాడ కాజా లేకుండా ఇంటికి వెళ్తే… ఇంట్లో వాళ్లు గేట్ దగ్గరే ఆపేస్తారు!",
-              ][tab]
-            }
-          </p>
-        )}
         {tab === 3 &&
           pills(
             ["All", "Restaurants", "Sweets & Drinks"],
@@ -1049,11 +1045,15 @@ function App() {
               <MapPinned size={32} />
               <h3>
                 {searching
-                  ? "No matches in " + tabs[tab]
+                  ? "No matching places or stays found"
                   : "No " + tabs[tab].toLowerCase() + " listed here yet"}
               </h3>
-              <button className="secondary" onClick={() => choose(tab, all)}>
-                Browse all hubs
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => (searching ? search("") : choose(tab, all))}
+              >
+                {searching ? "Clear search" : "Browse all hubs"}
               </button>
             </div>
           )
@@ -1064,15 +1064,15 @@ function App() {
           {[
             [
               "How do I book directly?",
-              "Pick a stay or ride, fill in the inquiry and send the prepared WhatsApp message. Wait for the business to confirm.",
+              "Pick a stay or cab, fill in your dates, and send the pre-filled WhatsApp message directly to the owner.",
             ],
             [
               "Do I pay an advance here?",
-              "No. This website collects no payments. Confirm prices and cancellation terms with the business.",
+              "No. We don't collect payments. Confirm pricing and booking terms directly with the business.",
             ],
             [
               "Can I rely on Uber or Ola in Konaseema?",
-              "Coverage can be limited in villages. Arrange a local ride ahead of time.",
+              "Rarely in villages. Book a local cab ahead of time, especially during Sankranti.",
             ],
             [
               "What if my hotel is busy?",
@@ -1089,7 +1089,10 @@ function App() {
             </details>
           ))}
           <Suspense fallback={null}>
-            <Feedback topic="Ask a Question / Report Info" />
+            <Feedback
+              topic="Ask a Question / Report Info"
+              creatorRequest={creatorRequest}
+            />
           </Suspense>
         </section>
       </main>
@@ -1104,7 +1107,19 @@ function App() {
               Report Wrong Info
             </button>
           </div>
-          <p>{disclosure}</p>
+          <div className="creatorCredit">
+            <span>
+              Built by Gupta · Want a similar website, business promotion, or
+              partnership?
+            </span>
+            <button
+              className="secondary"
+              onClick={() => contactCreator((n) => n + 1)}
+            >
+              Contact Website Creator
+            </button>
+          </div>
+          <p className="disclaimer">{disclosure}</p>
           {preview && (
             <p className="mt-2 font-bold">
               Preview directory · No messages are sent.
@@ -1168,8 +1183,8 @@ function App() {
           ) : panel.type === "dates" ? (
             <Dates
               dates={dates}
-              cab={current?.i === 2 || !!panel.ride}
-              stay={current?.i === 1}
+              cab={current?.i === 2 || !!panel.ride || (!current && tab === 2)}
+              stay={current?.i === 1 || (!current && !panel.ride && tab === 1)}
               save={(d) => {
                 setDates(d);
                 if (panel.ride)
@@ -1254,7 +1269,7 @@ function App() {
 }
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    <Guide />
   </StrictMode>,
 );
 if (import.meta.env.PROD && "serviceWorker" in navigator)

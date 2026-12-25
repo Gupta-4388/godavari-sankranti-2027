@@ -1,3 +1,4 @@
+import bundled from "./preview.json";
 import { useState, useEffect } from "react";
 import { normalize } from "./model";
 export const endpoint = import.meta.env.VITE_APPS_SCRIPT_URL?.trim() || "";
@@ -26,7 +27,7 @@ export function useStored(key, initial) {
 }
 export function useDirectory() {
   const [rows, set] = useState(() =>
-    preview ? null : read("directory-v4", null),
+    preview ? null : read("directory-v5", null),
   );
   const [state, status] = useState("loading");
   const [attempt, retry] = useState(0);
@@ -46,7 +47,7 @@ export function useDirectory() {
       try {
         let data;
         if (!import.meta.env.VITE_APPS_SCRIPT_URL?.trim())
-          data = (await import("./preview.json")).default;
+          data = bundled;
         else {
           const url = new URL(endpoint);
           if (url.protocol !== "https:" && url.hostname !== "localhost")
@@ -65,13 +66,13 @@ export function useDirectory() {
           const next = normalize(data);
           version = data.version || "";
           set(next);
-          if (!preview) persist("directory-v4", next);
+          if (!preview) persist("directory-v5", next);
         }
         status("ready");
         delay = 1000;
       } catch {
         if (!stopped) {
-          const backup = normalize((await import("./preview.json")).default);
+          const backup = normalize(bundled);
           if (stopped) return;
           set((old) => old || backup);
           status("offline");
