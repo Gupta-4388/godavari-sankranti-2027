@@ -1,0 +1,290 @@
+{
+  "F12": {
+    "name": "Hotel Satkar Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Amalapuram / Konaseema",
+    "path": "/images/food/satkar.webp",
+    "subject": "Andhra meals",
+    "generated": true
+  },
+  "F09": {
+    "name": "MV Royal Spice",
+    "tab": "Food_Highlights",
+    "hub": "Bhimavaram / Palakollu",
+    "path": "/images/food/mv-royal-spice.webp",
+    "subject": "Chicken fry biryani",
+    "generated": true
+  },
+  "F11": {
+    "name": "Grillland",
+    "tab": "Food_Highlights",
+    "hub": "Bhimavaram / Palakollu",
+    "path": "/images/food/grillland.webp",
+    "subject": "Grilled platter",
+    "generated": true
+  },
+  "F10": {
+    "name": "Biryanis and More",
+    "tab": "Food_Highlights",
+    "hub": "Bhimavaram / Palakollu",
+    "path": "/images/food/biryanis-and-more.webp",
+    "subject": "Chicken biryani",
+    "generated": false
+  },
+  "F04": {
+    "name": "Garden Cafe (Grand Kakinada by GRT)",
+    "tab": "Food_Highlights",
+    "hub": "Kakinada / Samalkota",
+    "path": "/images/food/garden-cafe.webp",
+    "subject": "Coastal prawn curry",
+    "generated": true
+  },
+  "F02": {
+    "name": "Reeves Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Kakinada / Samalkota",
+    "path": "/images/food/reeves.webp",
+    "subject": "Fried rice and curry",
+    "generated": false
+  },
+  "F01": {
+    "name": "Subbayya Gari Hotel",
+    "tab": "Food_Highlights",
+    "hub": "Kakinada / Samalkota",
+    "path": "/images/food/subbayya.webp",
+    "subject": "Butta Bhojanam",
+    "generated": true
+  },
+  "F03": {
+    "name": "Jaya Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Kakinada / Samalkota",
+    "path": "/images/food/jaya.webp",
+    "subject": "Idli and vada",
+    "generated": true
+  },
+  "F07": {
+    "name": "Salt - Progressive Kitchen",
+    "tab": "Food_Highlights",
+    "hub": "Rajahmundry",
+    "path": "/images/food/salt.webp",
+    "subject": "Paneer butter masala",
+    "generated": true
+  },
+  "F05": {
+    "name": "Udupi Akshaya Veg Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Rajahmundry",
+    "path": "/images/food/udupi-akshaya.webp",
+    "subject": "Masala dosa",
+    "generated": true
+  },
+  "F08": {
+    "name": "Mughal Biryani Palace",
+    "tab": "Food_Highlights",
+    "hub": "Rajahmundry",
+    "path": "/images/food/mughal-palace.webp",
+    "subject": "Spiced chicken drumsticks",
+    "generated": false
+  },
+  "F06": {
+    "name": "Srikanya Comfort",
+    "tab": "Food_Highlights",
+    "hub": "Rajahmundry",
+    "path": "/images/food/srikanya.webp",
+    "subject": "Fry-piece biryani",
+    "generated": true
+  },
+  "F13": {
+    "name": "Aahaa Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Dwarapudi / Bikkavolu",
+    "path": "/images/food/aahaa.webp",
+    "subject": "Arabian chicken mandi",
+    "generated": true
+  },
+  "F14": {
+    "name": "Mayuri Family Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Dwarapudi / Bikkavolu",
+    "path": "/images/food/mayuri.webp",
+    "subject": "Chicken 555",
+    "generated": true
+  },
+  "F15": {
+    "name": "Harsha Family Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Dwarapudi / Bikkavolu",
+    "path": "/images/food/harsha.webp",
+    "subject": "Chicken dum biryani",
+    "generated": true
+  },
+  "F16": {
+    "name": "Star Family Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Dwarapudi / Bikkavolu",
+    "path": "/images/food/star-family.webp",
+    "subject": "Chicken curry and naan",
+    "generated": true
+  },
+  "F17": {
+    "name": "Crispy Foods",
+    "tab": "Food_Highlights",
+    "hub": "Dwarapudi / Bikkavolu",
+    "path": "/images/food/crispy-foods.webp",
+    "subject": "Chicken popcorn",
+    "generated": true
+  },
+  "F18": {
+    "name": "Vindu Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Ravulapalem",
+    "path": "/images/food/vindu.webp",
+    "subject": "Pot biryani",
+    "generated": false
+  },
+  "F19": {
+    "name": "Sri Bhaskar Multicuisine Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Ravulapalem",
+    "path": "/images/food/sri-bhaskar.webp",
+    "subject": "Chilli chicken and rice",
+    "generated": true
+  },
+  "F20": {
+    "name": "Juluru's PJ Resto Cafe",
+    "tab": "Food_Highlights",
+    "hub": "Ravulapalem",
+    "path": "/images/food/pj-resto.webp",
+    "subject": "Pot biryani",
+    "generated": false
+  },
+  "F21": {
+    "name": "RK Family Restaurant & Dhaba",
+    "tab": "Food_Highlights",
+    "hub": "Ravulapalem",
+    "path": "/images/food/rk-dhaba.webp",
+    "subject": "Tandoori kebabs",
+    "generated": true
+  },
+  "F22": {
+    "name": "Victory Garden Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Ravulapalem",
+    "path": "/images/food/victory-garden.webp",
+    "subject": "Andhra prawns fry",
+    "generated": true
+  },
+  "F23": {
+    "name": "GK Grand Restaurant & Hotel",
+    "tab": "Food_Highlights",
+    "hub": "Amalapuram / Konaseema",
+    "path": "/images/food/gk-grand.webp",
+    "subject": "Ghee roast biryani",
+    "generated": true
+  },
+  "F24": {
+    "name": "ABCD Food Court (Rooftop Multicuisine)",
+    "tab": "Food_Highlights",
+    "hub": "Amalapuram / Konaseema",
+    "path": "/images/food/abcd.webp",
+    "subject": "Grilled kebabs",
+    "generated": false
+  },
+  "F25": {
+    "name": "Hotel Vishnu Sri",
+    "tab": "Food_Highlights",
+    "hub": "Amalapuram / Konaseema",
+    "path": "/images/food/vishnu-sri.webp",
+    "subject": "Vegetarian thali",
+    "generated": true
+  },
+  "F26": {
+    "name": "Siva Durga's Family Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Amalapuram / Konaseema",
+    "path": "/images/food/siva-durga.webp",
+    "subject": "Chicken biryani",
+    "generated": true
+  },
+  "F27": {
+    "name": "Vaibhav Multicuisine Restaurant",
+    "tab": "Food_Highlights",
+    "hub": "Bhimavaram / Palakollu",
+    "path": "/images/food/vaibhav.webp",
+    "subject": "Biryani",
+    "generated": false
+  },
+  "F28": {
+    "name": "Almas Hyderabadi Biryani & Kebabs",
+    "tab": "Food_Highlights",
+    "hub": "Bhimavaram / Palakollu",
+    "path": "/images/food/almas.webp",
+    "subject": "Hyderabadi dum biryani",
+    "generated": true
+  },
+  "A05": {
+    "name": "VS Bike Rentals",
+    "tab": "Agencies",
+    "hub": "Rajahmundry",
+    "path": "/images/cabs/vs-bike-rentals.webp",
+    "subject": "Rental scooters",
+    "generated": true
+  },
+  "A01": {
+    "name": "RK Luxury Travels",
+    "tab": "Agencies",
+    "hub": "Amalapuram / Konaseema",
+    "path": "/images/cabs/rk-luxury.webp",
+    "subject": "Innova and Tempo Traveller",
+    "generated": true
+  },
+  "A06": {
+    "name": "M G Prakash Travels",
+    "tab": "Agencies",
+    "hub": "Kakinada / Samalkota",
+    "path": "/images/cabs/mg-prakash.webp",
+    "subject": "Festival taxis",
+    "generated": true
+  },
+  "A02": {
+    "name": "Amalapuram Ganesh Cab Services",
+    "tab": "Agencies",
+    "hub": "Amalapuram / Konaseema",
+    "path": "/images/cabs/ganesh-cabs.webp",
+    "subject": "Innova by a canal",
+    "generated": true
+  },
+  "A07": {
+    "name": "Vinayaka Travels (Palakollu / Bhimavaram)",
+    "tab": "Agencies",
+    "hub": "Bhimavaram / Palakollu",
+    "path": "/images/cabs/vinayaka-travels.webp",
+    "subject": "Touring Innova",
+    "generated": true
+  },
+  "A08": {
+    "name": "Deva Cabs (Eluru / Dwaraka Tirumala Belt)",
+    "tab": "Agencies",
+    "hub": "Bhimavaram / Palakollu",
+    "path": "/images/cabs/deva-cabs.webp",
+    "subject": "Dzire taxi",
+    "generated": true
+  },
+  "A03": {
+    "name": "Vihari Travels (Tanuku / Ravulapalem Belt)",
+    "tab": "Agencies",
+    "hub": "Ravulapalem",
+    "path": "/images/cabs/vihari-travels.webp",
+    "subject": "Ertiga",
+    "generated": true
+  },
+  "A04": {
+    "name": "Godavari Car Travels",
+    "tab": "Agencies",
+    "hub": "Rajahmundry",
+    "path": "/images/cabs/godavari-car-travels.webp",
+    "subject": "Riverside fleet",
+    "generated": true
+  }
+}

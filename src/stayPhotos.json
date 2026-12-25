@@ -1,0 +1,92 @@
+{
+  "S01": {
+    "name": "Hotel MKR Grand",
+    "hub": "Ravulapalem",
+    "slug": "mkr-grand"
+  },
+  "S02": {
+    "name": "Hotel RK Residency",
+    "hub": "Ravulapalem",
+    "slug": "rk-residency"
+  },
+  "S03": {
+    "name": "SVS Grands - Rooms in Vadapalli",
+    "hub": "Ravulapalem",
+    "slug": "svs-grands"
+  },
+  "S04": {
+    "name": "Monday Hotels Amalapuram Heights",
+    "hub": "Amalapuram / Konaseema",
+    "slug": "monday-amalapuram"
+  },
+  "S05": {
+    "name": "Swayamprabha Homestay & Service Apartments",
+    "hub": "Amalapuram / Konaseema",
+    "slug": "swayamprabha"
+  },
+  "S06": {
+    "name": "Hotel Satkar",
+    "hub": "Amalapuram / Konaseema",
+    "slug": "satkar-amalapuram"
+  },
+  "S07": {
+    "name": "Hotel Somisetty Landmark Konaseema",
+    "hub": "Amalapuram / Konaseema",
+    "slug": "somisetty-landmark"
+  },
+  "S08": {
+    "name": "Haritha Coconut Country Resorts (Dindi)",
+    "hub": "Amalapuram / Konaseema",
+    "slug": "haritha-dindi"
+  },
+  "S09": {
+    "name": "Sterling Palavelli by the Godavari (Dindi)",
+    "hub": "Amalapuram / Konaseema",
+    "slug": "sterling-palavelli"
+  },
+  "S10": {
+    "name": "Manjeera Sarovar Premiere",
+    "hub": "Rajahmundry",
+    "slug": "manjeera-sarovar"
+  },
+  "S11": {
+    "name": "Hotel Shelton Rajamahendri",
+    "hub": "Rajahmundry",
+    "slug": "shelton-rajamahendri"
+  },
+  "S12": {
+    "name": "La Hospin Hotel",
+    "hub": "Rajahmundry",
+    "slug": "la-hospin"
+  },
+  "S13": {
+    "name": "Grand Kakinada by GRT Hotels",
+    "hub": "Kakinada / Samalkota",
+    "slug": "grand-kakinada"
+  },
+  "S14": {
+    "name": "Royal Park Hotel",
+    "hub": "Kakinada / Samalkota",
+    "slug": "royal-park"
+  },
+  "S15": {
+    "name": "Rest and Rise Inn",
+    "hub": "Bhimavaram / Palakollu",
+    "slug": "rest-and-rise"
+  },
+  "S16": {
+    "name": "Hotel Sri Pranams Royal Grand",
+    "hub": "Bhimavaram / Palakollu",
+    "slug": "pranams-royal-grand"
+  },
+  "S17": {
+    "name": "Hotel Ananda Inn",
+    "hub": "Bhimavaram / Palakollu",
+    "slug": "ananda-inn"
+  },
+  "S18": {
+    "name": "Hotlines Falcons Nest Hotel",
+    "hub": "Bhimavaram / Palakollu",
+    "slug": "falcons-nest"
+  }
+}
