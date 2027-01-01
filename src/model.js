@@ -67,15 +67,65 @@ const originals = keys.map((key) =>
 );
 const bundledPaths = new Set(bundled.Places.concat(bundled.Agencies, bundled.Food_Highlights)
   .flatMap((r) => [r.image_url, r.secondary_image_url]).filter(Boolean));
+
+// Older directories use decorated titles and sometimes different Food IDs.
+// Resolve media by identity without changing the ID used for trips or inquiries.
+function foodName(name) {
+  return name.toLowerCase().replace(/^godavari /, "")
+    .replace(/\s*\((original|gi tagged|palakollu|nearby · (anaparthi|mandapeta))\)$/i, "")
+    .trim();
+}
+const foods = new Map(bundled.Food_Highlights.map((r) => [foodName(r.restaurant_name), r]));
+const oldAddresses = new Map([
+  ["S04", /3-2-47/], ["S08", /Elamanchili/], ["S11", /87-1-19/],
+  ["S15", /27-7-26/], ["A03", /Society Rd/], ["A04", /12-22-34/],
+  ["A05", /36-6-8/], ["A08", /Sanivarapupeta/], ["F01", /Nukalamma/],
+]);
+function applyCorrections(r, i, original) {
+  if (i === 3 && foodName(r.restaurant_name || "") === "rajahmundry rose milk")
+    r.restaurant_name = "Rajahmundry Rose Milk";
+  if (!original) return;
+  if (i === 0 && r.id === "P02" && /^Kadiam Nurseries\b/i.test(r.place_name_en)) {
+    r.place_name_en = original.place_name_en;
+    r.famous_for = original.famous_for;
+    r.source_url = original.source_url;
+  }
+  if (i === 1 && r.id === "S09" && /^Sterling (Palavelli|Pallavili)\b/i.test(r.hotel_name)) {
+    for (const field of ["hotel_name", "location_hub", "address", "maps_url", "source_url"])
+      r[field] = original[field];
+  }
+  if (i === 0 && ((r.id === "P17" && /Pushkar Ghat/i.test(r.place_name_en) && /Cotton/i.test(r.maps_url)) ||
+       (r.id === "P11" && r.place_name_en === original.place_name_en && /Narasimha/i.test(r.maps_url)))) {
+    if (r.id === "P17") {
+      r.place_name_en = original.place_name_en;
+      r.place_name_te = original.place_name_te;
+      r.famous_for = original.famous_for;
+    }
+    r.maps_url = original.maps_url;
+    r.source_url = original.source_url;
+  }
+  const name = [null, "hotel_name", "agency_name", "restaurant_name"][i];
+  const address = i === 2 ? "base_address" : "address";
+  if (name && r[name] === original[name] && oldAddresses.get(r.id)?.test(r[address]))
+    r[address] = original[address];
+}
 export function normalize(raw) {
   return keys.map((key, i) => {
     if (!Array.isArray(raw?.[key])) throw Error("Invalid directory");
 
-    const rows = raw[key]
+    let entries = raw[key];
+    // Supply the split card only for catalogs still carrying the old combined stop.
+    if (i === 0 && entries.some((r) => r.id === "P02" && /^Kadiam Nurseries/i.test(r.place_name_en) &&
+        ["LISTED", "PARTNER"].includes(r.status)) &&
+        !entries.some((r) => r.id === "P29" || /kadiy?apulanka.*flower/i.test(r.place_name_en)))
+      entries = [...entries, originals[0].get("P29")];
+    const rows = entries
       .map((obj) => {
         const r = Object.fromEntries(
           Object.entries(obj).map(([k, v]) => [k, String(v ?? "").trim()]),
         );
+        const original = originals[i].get(r.id);
+        applyCorrections(r, i, original);
         const title = [
           r.place_name_en,
           r.hotel_name,
@@ -90,11 +140,12 @@ export function normalize(raw) {
           i === 0 &&
           /jagganna thota|prabhala teertham/i.test(title) &&
           /jan(?:uary)?\s*15|15\s*jan|pending confirmation/i.test(r.timings);
-        const original = originals[i].get(r.id);
         const sameHub = original?.location_hub === r.location_hub;
         const place = i === 0 && sameHub ? original : null;
-        const sweet = i === 3 && sameHub && original.restaurant_name === title &&
-          original.sub_category === "Sweets & Drinks" ? original : null;
+        const food = i === 3 && foods.get(foodName(title || ""));
+        // Regional sweets can be featured at different hubs. Venue photos cannot.
+        const foodMatch = food && (food.sub_category === "Sweets & Drinks" ||
+          food.location_hub === r.location_hub) ? food : null;
         // Discard another listing's bundled photo if a Sheet row was copied.
         const url = cleanUrl(r.image_url, true);
         const supplied = i !== 1 && bundledPaths.has(url) && original?.image_url !== url
@@ -104,16 +155,16 @@ export function normalize(raw) {
           /^\/(?:[PCE]\d+|sweet)\.webp$|^\/images\/(ainavilli-vinayaka|draksharamam-bhimeswara|annavaram-satyanarayana|rose-milk-generated|concert-generated)\./.test(supplied)
         );
         const legacy = (stalePlace ? "" : supplied) ||
-          place?.image_url || sweet?.image_url || "";
-        const local = i >= 2 && businessPhotos[r.id];
+          place?.image_url || foodMatch?.image_url || "";
+        const local = i >= 2 && businessPhotos[foodMatch?.id || r.id];
         const photo =
           local &&
-          local.name === title &&
+          local.name === (foodMatch?.restaurant_name || title) &&
           local.hub === r.location_hub &&
-          local.tab === key &&
-          (!legacy || legacy === local.path)
+          local.tab === key
             ? local
             : null;
+        const usingLocal = photo && (!legacy || legacy === photo.path);
         // Never assign a bundled pair to another property reusing a Sheet ID.
         const match = i === 1 && stayPhotos[r.id];
         const base =
@@ -145,7 +196,7 @@ export function normalize(raw) {
           rating: r.rating || r.guide_rating || "",
           reviews_count: r.reviews_count || r.guide_reviews || "",
           partner_perk: i > 0 ? r.partner_perk || "" : "",
-          sweet: i === 3 && /sweet|drink/i.test(cat),
+          sweet: i === 3 && (foodMatch?.sub_category === "Sweets & Drinks" || /sweet|drink/i.test(cat)),
           title,
           i,
           cat,
@@ -158,8 +209,10 @@ export function normalize(raw) {
           partner: r.status === "PARTNER",
           wa: i === 1 || i === 2 ? indianWhatsApp(r.whatsapp_number) : "",
           image: room || legacy || exterior || photo?.path || "",
-          photoSubject: photo?.subject || "",
-          generatedPhoto: !!photo?.generated,
+          photoSubject: usingLocal ? photo.subject : "",
+          generatedPhoto: !!(usingLocal && photo.generated),
+          backupImage: foodMatch?.image_url || photo?.path || place?.image_url || "",
+          backupGenerated: !!photo?.generated,
           map: /makemytrip|swiggy|zomato/i.test(r.maps_url) ? "" : cleanUrl(r.maps_url),
         };
       })

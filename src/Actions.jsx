@@ -14,11 +14,14 @@ import credits from "./credits.json";
 export const bike = (r) =>
   /bike|two.wheeler/i.test(r.title + " " + r.vehicles_and_services);
 export function Visual({ r, onFailure, alt = r.title }) {
-  const [failed, fail] = useState("");
-  if (r.image && failed !== r.image)
+  const [failed, fail] = useState([]);
+  const backup = failed.includes(r.image);
+  const image = backup ? r.backupImage : r.image;
+  const generated = backup ? r.backupGenerated : r.generatedPhoto;
+  if (image && !failed.includes(image))
     return (
       <span className="smartMedia">
-        <img aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="ambientPhoto" src={r.image} alt="" />
+        <img aria-hidden="true" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="ambientPhoto" src={image} alt="" />
         <img
           className="photo"
           loading="lazy"
@@ -32,10 +35,10 @@ export function Visual({ r, onFailure, alt = r.title }) {
                 r.title
               : alt
           }
-          src={r.image}
-          onError={() => (onFailure ? onFailure(r.image) : fail(r.image))}
+          src={image}
+          onError={() => (onFailure ? onFailure(image) : fail((urls) => [...urls, image]))}
         />
-        {r.generatedPhoto && (
+        {generated && (
           <span className="illustrationNote">AI illustration</span>
         )}
       </span>
@@ -61,9 +64,9 @@ export function Visual({ r, onFailure, alt = r.title }) {
       <small>
         {[
           "Explore this stop on the map",
-          "Owner photos updating soon",
+          "Ask the property about rooms",
           "Ask the operator for vehicle photos",
-          "Food photos updating soon",
+          "Explore the menu and specialties",
         ][r.i]}
       </small>
     </span>

@@ -62,6 +62,13 @@ const Dates = forms("Dates"),
   Feedback = forms("Feedback");
 const icons = [Landmark, BedDouble, CarFront, Utensils];
 const all = "All Godavari";
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const tabNames = tabs.map(slug);
+const initial = new URLSearchParams(window.location.search);
+const startTab = Math.max(0, tabNames.indexOf(initial.get("tab")?.toLowerCase()));
+const startHub = hubs.find((h) =>
+  [h, ...h.split(" / ")].some((name) => slug(name) === initial.get("hub")?.toLowerCase())
+);
 const nameOf = (hub) => hub.split(" / ")[0];
 const groups = [
   "All",
@@ -792,7 +799,7 @@ function Guide() {
   const [saved, setSaved, failed] = useStored("trip", []);
   const [dates, setDates, dateFailed] = useStored("dates", {});
   const [pass, setPass] = useStored("pass", null);
-  const [tab, change] = useState(0);
+  const [tab, change] = useState(startTab);
   const [food, setFood] = useState(0),
     [sort, setSort] = useState(0);
   const [filter, filterBy] = useState(0);
@@ -856,6 +863,38 @@ function Guide() {
     list.current?.scrollIntoView({ block: "start" });
   };
   const book = (r) => open("quote", r);
+  const [pending, setPending] = useState(initial.get("item"));
+  const item = panel?.type === "detail" ? current : null;
+  useEffect(() => {
+    if (["tab", "hub", "item"].some((k) => initial.has(k)))
+      setHub(startHub || all);
+  }, []);
+  useEffect(() => {
+    if (pending === null || state === "loading" || !rows) return;
+    const match = rows[tab].find((r) => r.id === pending);
+    setPending(null);
+    if (match && !panel) {
+      if (hub !== all && match.hub !== hub) setHub(all);
+      detail(match);
+    } else if (!match) {
+      notify("Listing unavailable right now — showing " + tabs[tab] + ".");
+    }
+  }, [pending, rows, state, tab]);
+  useEffect(() => {
+    if (pending !== null) return;
+    if (panel?.type === "detail" && !item) {
+      close();
+      notify("Listing unavailable right now — showing " + tabs[tab] + ".");
+    }
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    params.set("tab", tabNames[item?.i ?? tab]);
+    if (hub !== all && (!item || item.hub === hub)) params.set("hub", slug(hub));
+    else params.delete("hub");
+    if (item) params.set("item", item.id);
+    else params.delete("item");
+    if (url.href !== window.location.href) window.history.replaceState({}, "", url);
+  }, [pending, tab, hub, item?.i, item?.id, item?.hub, panel?.type]);
   const store = (entries) =>
     setSaved((old) => [
       ...old,

@@ -93,10 +93,34 @@ test("Stays prefer rooms, reject unsafe links and collapse duplicate views", () 
   );
 });
 test("All six hubs, bilingual places and date conflict guard", () => {
-  assert.equal(places.length, 39);
+  assert.equal(places.length, 40);
   assert.equal(new Set(places.map((r) => r.hub)).size, 6);
   assert.ok(places.every((r) => r.place_name_te));
   assert.ok(places.find((r) => r.id === "P09").review);
+});
+test("Published Food IDs and decorated names retain local images and badges", () => {
+  const names = [
+    "Atreyapuram Putharekulu (GI Tagged)", "Kakinada Gottam Kaja",
+    "Tapeswaram Madatha Kaja", "Rajahmundry Rose Milk (Original)",
+    "Godavari Sankranti Ariselu & Sunnundalu",
+  ];
+  const food = sample.Food_Highlights.map((r) => {
+    const row = { ...r, image_url: "" };
+    if (r.id.startsWith("D")) {
+      const n = Number(r.id.slice(1));
+      row.id = "F" + (28 + n);
+      row.restaurant_name = names[n - 1];
+      if (n === 5) row.location_hub = "Amalapuram / Konaseema";
+    } else if (r.nearby_town) row.restaurant_name += " (Nearby · " + r.nearby_town + ")";
+    else if (r.id === "F27") row.restaurant_name += " (Palakollu)";
+    return row;
+  });
+  const rows = normalize({ ...sample, Food_Highlights: food })[3];
+  assert.equal(rows.find((r) => r.id === "F32").title, "Rajahmundry Rose Milk");
+  for (const r of rows) {
+    assert.ok(r.image, r.id);
+    if (/^F1[3-7]$/.test(r.id)) assert.ok(r.generatedPhoto, r.id);
+  }
 });
 test("Invalid numbers and unsafe web links stay out of the UI", () => {
   for (const invalid of [
